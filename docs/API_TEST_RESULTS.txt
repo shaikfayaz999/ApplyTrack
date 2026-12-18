@@ -1,0 +1,17 @@
+✔ health endpoint confirms real MongoDB connection (197.819627ms)
+✔ creates an application and writes it into MongoDB (19.83296ms)
+✔ retrieves all applications and returns empty collection initially (14.639557ms)
+✔ fetches a stored application by ID (7.065012ms)
+✔ patch updates status and persists while preserving other fields (11.735482ms)
+✔ delete removes a document from MongoDB (4.983768ms)
+✔ rejects missing and whitespace-only required input (5.664286ms)
+✔ rejects invalid status, date, job type and unsafe URL (7.352202ms)
+✔ rejects unknown fields and non-text query objects (3.42797ms)
+✔ status filter and case-insensitive literal search select correct results (8.674672ms)
+✔ rejects invalid IDs and returns 404 for a missing valid ID (7.675406ms)
+✔ rejects an invalid patch without modifying stored data (4.253375ms)
+✔ invalid JSON and unknown API routes report controlled errors (3.916091ms)
+ℹ tests 13
+ℹ pass 13
+ℹ fail 0
+ℹ duration_ms 640.205761

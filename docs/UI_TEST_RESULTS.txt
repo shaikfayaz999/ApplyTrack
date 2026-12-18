@@ -1,0 +1,8 @@
+PASS dashboard loads six real MongoDB demo records
+PASS create application and verify persistent reload
+PASS edit record and change status
+PASS search, status filtering, sorting and clear-filter workflow
+PASS delete and update dashboard
+PASS invalid whitespace company surfaces API validation
+PASS mobile layout has no document horizontal overflow
+PASS no uncaught page errors
