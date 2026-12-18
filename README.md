@@ -13,7 +13,7 @@ During placement season, opportunities are often scattered across spreadsheets, 
 
 ## Features
 
-- Responsive React dashboard: application counts, pipeline breakdown and upcoming deadlines.
+- Responsive React dashboard: application counts, pipeline breakdown, separate upcoming and overdue deadlines (up to four per group).
 - Create, read, update and delete applications using a REST API.
 - Search by company, role or location; filter by status; sort by deadline, company or newest.
 - Inline status updates, edit form and deletion confirmation.
@@ -143,25 +143,33 @@ The `applications` collection stores company, role, location, jobType, status, a
 npm test
 ```
 
-The integration suite creates a disposable MongoDB instance (not a mock), checks REST requests using Supertest and verifies real stored records. It covers CRUD, filters, validation, malformed JSON and missing/invalid IDs. See [testing notes](docs/TESTING.md) for observed results and manual checks.
+The integration suite creates a disposable MongoDB instance (not a mock), checks REST requests using Supertest and verifies real stored records. It covers CRUD, filters, validation, malformed JSON, missing/invalid IDs and rejection of empty PATCH requests without modifying the stored document. The final local Windows run on 18 December 2026 reported **14 tests passed, 0 failed, 0 skipped**; the React production build also succeeded. See [testing notes](docs/TESTING.md) for observed results and manual checks.
 
 ## Demonstration screenshots
 
-The following screenshots were captured from the running application with fictional records stored in a genuine temporary MongoDB instance.
+The screenshots below show the running demo with sample records stored in a genuine temporary MongoDB instance. The original dashboard, form and mobile screenshots are from the initial version; the final dashboard and status update were captured after the Code0 improvements. Sample data is for demonstration only.
 
 ![Dashboard](docs/dashboard.png)
 
-[Application form](docs/application-form.png) · [Mobile view](docs/mobile.png)
+[Application form](docs/application-form.png) · [Mobile view](docs/mobile.png) · [Final dashboard](docs/final-dashboard.webp) · [Final status-update example](docs/final-status-update.webp)
 
 ## Code0 development experience
 
-**Required assessment activity: in progress.** The initial implementation was scaffolded with ChatGPT. Code0 must separately be used and its actual output independently checked. The [Code0 activity log](docs/CODE0_ACTIVITY_LOG.md) contains a plan for four real development activities; no unperformed activity is claimed. Once completed, summarize the verified findings here and include your actual evidence.
+The initial implementation was scaffolded with ChatGPT assistance. I then used the **Frigga Code0 VS Code extension**, with Codex as its AI provider, for three substantive development activities against the local ApplyTrack source.
 
+| Activity | How Code0 helped | Independent verification / outcome |
+| --- | --- | --- |
+| Architecture exploration | Analysed React components, Express API routing, Mongoose schema, validation and data flow, citing source paths and functions. | Reviewed the returned architecture and compared it with the running application and passing API integration suite. No code changed during this analysis. |
+| Deadline display improvement | Diagnosed why overdue records could occupy the four slots intended for upcoming deadlines; implemented separate Upcoming and Overdue groups in `client/src/App.jsx`. Each group displays up to four records, sorted by deadline, and excludes Offer/Rejected. | Ran `npm run build` and `npm test` (13/13 at that stage), restarted the demo and inspected the new panel, including its overdue empty state. Code0 reported checks for ordering, limits and badges; an actual overdue-record example was not independently demonstrated in the supplied screenshots. |
+| API integration test improvement | Added a test in `tests/applications.test.js` verifying that an empty PATCH body returns HTTP 400 and leaves the entire MongoDB document unchanged. | Code0's own integration run was blocked by filesystem permissions. I ran `npm test` from my Windows terminal and obtained **14/14 passing**, with zero failures or skips. |
+
+See the [Code0 activity log](docs/CODE0_ACTIVITY_LOG.md) and [testing notes](docs/TESTING.md) for details.
 ## Known limitations
 
 - Single-user, local-first workspace. No authentication or role-based access; the server binds to localhost. Do not deploy as a public data-entry service without adding authentication and authorization.
 - No file uploads, employer contact integration or automated email reminders.
 - Listing all applications is appropriate for a small personal dataset; high-volume use would need pagination.
+- Each deadline group displays up to four records; the upcoming count includes all eligible future deadlines. Dates are stored as date-only strings. Other clients do not automatically synchronize.
 - The temporary demo database resets on exit. Use a persistent MongoDB connection for real data.
 - If the MongoDB binary download is restricted, run with your own local or Atlas MongoDB instance.
 

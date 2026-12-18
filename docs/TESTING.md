@@ -1,8 +1,8 @@
 # Test results and known limitations
 
-## Automated checks
+## Baseline automated checks
 
-The React production build completed successfully and the API integration suite passed all 13 checks in the development environment on 18 December 2026. Tests use a real, temporary MongoDB 7.0.24 server with fictional data.
+The React production build completed successfully and the API integration suite passed all 13 checks in the development environment on 18 December 2026, before the Code0 test improvement. Tests use a real, temporary MongoDB 7.0.24 server with fictional data.
 
 | ID | Check | Result |
 |---|---|---|
@@ -19,6 +19,20 @@ The React production build completed successfully and the API integration suite 
 | API-11 | Invalid/missing ID returns 400/404 | Pass |
 | API-12 | Invalid update leaves original record unchanged | Pass |
 | API-13 | Malformed JSON and unknown API route | Pass |
+
+## Final local verification — 18 December 2026
+
+| Command / check | Observed result |
+|---|---|
+| `npm run build` after the deadline-display improvement | Successful Vite production build |
+| `npm test` before adding the new test | 13 passed, 0 failed |
+| `npm run demo` | App served at http://127.0.0.1:5000 using real temporary MongoDB |
+| API-14: Empty PATCH returns 400 and preserves complete stored record | Added using Code0; final Windows integration run passed |
+| `npm test` after API-14 | **14 passed, 0 failed, 0 cancelled, 0 skipped** |
+
+The baseline `API_TEST_RESULTS.txt` and `UI_TEST_RESULTS.txt` remain historical logs from the initial development environment. The final 14-test result is documented by the candidate's actual terminal screenshot in the submission evidence PDF.
+
+Code0 could not run its integration suite within the tool's filesystem permissions; the candidate's own PowerShell run succeeded. A browser connection-refused error occurred when the demo process was not running. Running `npm run demo` restored the site; the terminal must stay open while demonstrating the temporary server.
 
 ## Debugging
 
@@ -43,17 +57,17 @@ A first browser test could not locate the status select by its exact accessible 
 
 The screenshots in this directory are from the verified demo, not mockups.
 
-## Candidate's manual UI acceptance checklist
+## Final manual browser checks (candidate Windows session)
 
-Use the real demo or a persistent database. Record your own result before submitting.
+| Workflow | Evidence and result |
+|---|---|
+| Dashboard | Displayed seven demo applications after adding a sample record |
+| Add a sample application | Form populated with company, role, type, status and dates; new record present in the table |
+| Inline status update | Changed sample application from Applied to Interview; “Status updated.” shown |
+| Status dropdown | Saved, Applied, Assessment, Interview, Offer and Rejected visible |
+| Delete a record | Confirmation shown; after confirmation, count decreased from seven to six and “Application deleted.” appeared |
+| Overdue deadline section | Overdue heading and “No overdue deadlines.” empty state visible |
 
-- [ ] Dashboard renders with application counts and deadline list.
-- [ ] Create a new application; reload and verify it remains.
-- [ ] Edit details and change status; verify statistics update.
-- [ ] Search and filter records; sort by deadline.
-- [ ] Submit invalid data and verify the error message.
-- [ ] Delete the temporary application; verify it disappears after reload.
-- [ ] Check a narrow/mobile-width browser layout.
-- [ ] Capture a dashboard screenshot and an add/edit screenshot.
+These observations supplement the initial automated browser smoke run above. The final screenshots do not independently prove an actual overdue-record example, or a fresh final run of search/filter, editing all fields or mobile layout.
 
-The demo records are fictional, not actual placement applications. Use only fictional data in shared screenshots.
+The demo is a local single-user workspace; no authentication or authorization, no remote public deployment, and the temporary database is discarded on shutdown. Use sample records in evaluation demonstrations.
